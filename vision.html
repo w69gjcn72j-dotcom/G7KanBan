@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>G7 Vision and Goals — St Paul's Kogarah</title>
-  <script src="https://glorify.kogarah.church/shared/kog-shell.js" data-app="vision" data-z="101"></script>
-<meta name="description" content="Opens the master list of goals and milestones for St Paul's Anglican Church Kogarah.">
+<script src="https://glorify.kogarah.church/shared/kog-shell.js" data-app="vision" data-z="101"></script>
+<meta name="description" content="The goals and milestones of St Paul's Anglican Church Kogarah, from this quarter to ten years out.">
 <meta name="theme-color" content="#1A6B7A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,24 +16,211 @@
 <link rel="icon" href="vision-icon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="vision-icon-16.png" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="vision-icon-180.png">
+<meta property="og:title" content="G7 Vision and Goals">
+<meta property="og:description" content="St Paul's Anglican Church Kogarah: where we are heading, from this quarter to ten years out.">
+<meta property="og:image" content="https://w69gjcn72j-dotcom.github.io/G7KanBan/vision-icon-512.png">
+<meta property="og:url" content="https://w69gjcn72j-dotcom.github.io/G7KanBan/vision.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Public+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<script src="vision-core.js"></script>
 <style>
-  html,body{margin:0;height:100%;background:#1A6B7A;color:#fff;font-family:Calibri,"Segoe UI",system-ui,sans-serif}
-  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
-  img{width:96px;height:96px;border-radius:22px}
-  h1{font-family:"Calibri Light",Calibri,system-ui,sans-serif;font-weight:300;font-size:28px;margin:0}
-  p{margin:0;opacity:.85}
-  a{color:#fff}
+:root{
+  color-scheme:light;
+  --ground:#FDF6EC;--surface:#fff;--ink:#1B2440;--muted:#5B6476;--line:#E6DCCB;
+  --teal:#1A6B7A;--teal-soft:#DCEBEE;--coral:#E8714A;--gold:#C8962E;
+  --serif:"Newsreader",Georgia,serif;--body:"Public Sans",system-ui,sans-serif;--zh:"Noto Sans SC",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+body.locked .wrap{visibility:hidden}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:600}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(32px,6vw,48px);line-height:1.1;margin:6px 0 6px}
+.zh{font-family:var(--zh);color:var(--teal);font-weight:500}
+.lede{color:var(--muted);max-width:62ch;margin:0 0 18px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:9px 16px;border-radius:8px;border:2px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.sec{background:transparent;color:var(--teal)}
+.btn:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.status-line{font-size:13px;color:var(--muted);margin:-14px 0 24px}
+section.hz{margin:0 0 30px}
+.hz-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--coral);padding-bottom:6px;margin-bottom:14px}
+.hz-head h2{font-family:var(--serif);font-weight:500;font-size:26px;margin:0}
+.hz-head .sub{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.goal{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--team,#9AA3B2);border-radius:10px;padding:14px 16px}
+.goal.big{grid-column:1/-1;padding:20px 22px}
+.goal.big .t{font-family:var(--serif);font-size:24px;font-weight:500}
+.goal .t{font-weight:600;font-size:17px;line-height:1.3}
+.goal .note{color:var(--muted);font-size:14.5px;margin:6px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.chip{font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.team{background:color-mix(in srgb,var(--team,#9AA3B2) 18%,#fff);color:#2a2f3a}
+.st-planned{background:#EEF0F4;color:#4A5263}
+.st-progress{background:#FDF1D8;color:#7A5300}
+.st-attempted{background:#E4EEF8;color:#24507A}
+.st-achieved{background:#DDF1E3;color:#1E6B3A}
+.st-missed{background:#FADBD8;color:#9C2B1E}
+.due{font-size:13px;color:var(--muted)}
+.bar{height:8px;border-radius:4px;background:#EEE6D8;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.prog{font-size:14px;color:var(--teal);font-weight:600;margin-top:6px}
+.quarter{font-size:14px;font-weight:600;color:var(--ink);margin:18px 0 8px}
+.quarter:first-child{margin-top:0}
+.empty{color:var(--muted);font-style:italic}
+.gate[hidden]{display:none}
+.gate{position:fixed;inset:0;z-index:100;background:var(--ground);display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{max-width:400px;width:100%;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--coral);border-radius:10px;padding:24px 22px}
+.gate-card h2{font-family:var(--serif);font-weight:500;font-size:28px;margin:6px 0 8px}
+.gate-card p{color:var(--muted);font-size:14px;margin:0 0 14px}
+.gate-card input[type=password]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid #CFC3AF;border-radius:7px;background:var(--ground)}
+.gate-rem{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:10px 0 14px}
+.gate-err{color:var(--coral);font-size:13px;min-height:1.2em;margin-top:10px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+@media print{.actions,.status-line,#kog-shell{display:none!important}.goal{break-inside:avoid}}
 </style>
 </head>
-<body>
-  <img src="vision-icon-192.png" alt="">
-  <h1>G7 Vision and Goals</h1>
-  <p>Opening the Year Planner goals&hellip;</p>
-  <p><a href="planner.html">Tap here if it does not open</a></p>
+<body class="locked">
+<div class="gate" id="gate" hidden>
+  <div class="gate-card">
+    <div class="eyebrow">St Paul's Anglican Church Kogarah</div>
+    <h2>G7 Vision and Goals</h2>
+    <p>For G7 leaders at St Paul's Kogarah. Enter the G7 passcode.<br><span class="zh">供高嘉华圣保罗堂 G7 领袖使用。请输入 G7 密码。</span></p>
+    <input type="password" id="gatePw" placeholder="Passcode" autocomplete="current-password" aria-label="Passcode">
+    <label class="gate-rem"><input type="checkbox" id="gateRemember"> Remember on this device</label>
+    <button type="button" class="btn" id="gateBtn" style="width:100%">Open</button>
+    <div class="gate-err" id="gateErr" role="alert"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="eyebrow">St Paul's Anglican Church Kogarah · G7</div>
+  <h1>Vision and Goals <span class="zh" style="font-size:.55em">愿景与目标</span></h1>
+  <p class="lede">A church that lives and breathes the gospel of Jesus Christ, where people see, hear, believe and tell the gospel. These are the goals we are working toward, from ten years out to this quarter.</p>
+  <div class="actions">
+    <a class="btn" id="editBtn" href="planner.html">Edit in Year Planner</a>
+    <a class="btn sec" href="calendar.html">Term Diary</a>
+    <button class="btn sec" type="button" id="copyBtn">Copy as text</button>
+  </div>
+  <p class="status-line" id="status">Loading…</p>
+  <div id="out"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
 <script>
-/* A home-screen shortcut: opens the Year Planner on its Goals tab, the master list of milestones. */
-try { localStorage.setItem("kyp-tab", "goals"); } catch (_) {}
-location.replace("planner.html");
+const SB = { url: "https://oqohvmvzudpxhviukfhz.supabase.co", key: "sb_publishable_L4z47rq55RTZSWbF6sU0IA_XvlfSAST" };
+const TEAM = {
+  glorify:["Glorify","荣耀团队","#FF3131"], grow:["Grow","增长团队","#7291C7"], giftedness:["Giftedness","恩赐团队","#EAA7EE"],
+  gregarious:["Gregarious","关怀团队","#F1936D"], go:["Go","差派团队","#3CB043"], governance:["Governance","治理团队","#EFC93D"],
+  glue:["Glue","后勤团队","#9B6A9E"]
+};
+const STATUS = { planned:"Planned", progress:"In progress", attempted:"Attempted", achieved:"Achieved", missed:"Missed" };
+const HZ = [
+  ["10","Beyond the horizon: 10 years","远景 · 十年"],
+  ["3","Background: 3 years","背景 · 三年"],
+  ["y","Mid-ground: this year","中景 · 今年"],
+  ["q","Foreground: this quarter and recent","前景 · 本季及近期"]
+];
+let PASS = null, GOALS = [];
+
+async function rpc(fn, body){
+  const r = await fetch(SB.url + "/rest/v1/rpc/" + fn, { method:"POST",
+    headers:{ "apikey":SB.key, "Content-Type":"application/json" }, body:JSON.stringify(body) });
+  const txt = await r.text();
+  if (!r.ok) { const e = new Error(txt || ("HTTP " + r.status)); e.body = txt; throw e; }
+  return txt ? JSON.parse(txt) : null;
+}
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]); }
+function toast(t){ const el = document.getElementById("toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 2200); }
+const byDue = (a, b) => (a.due || "9").localeCompare(b.due || "9");
+
+function card(g, big){
+  const tm = TEAM[g.team];
+  const st = g.status || "planned";
+  let bar = "";
+  const m = /^(\d+)\s*\/\s*(\d+)$/.exec(g.progress || "");
+  if (m && +m[2] > 0) bar = `<div class="bar"><i style="width:${Math.min(100, 100 * m[1] / m[2])}%"></i></div><div class="prog">${esc(g.progress)}</div>`;
+  else if (g.progress) bar = `<div class="prog">${esc(g.progress)}</div>`;
+  return `<article class="goal${big ? " big" : ""}" style="${tm ? "--team:" + tm[2] : ""}">
+    <div class="t">${esc(g.title)}</div>
+    ${g.note ? `<p class="note">${esc(g.note)}</p>` : ""}
+    ${bar}
+    <div class="meta">
+      <span class="chip st-${esc(st)}">${esc(STATUS[st] || st)}</span>
+      ${tm ? `<span class="chip team">${tm[0]} <span class="zh">${tm[1]}</span></span>` : ""}
+      ${g.due ? `<span class="due">by ${esc(G7Vision.formatDue(g.due))}</span>` : ""}
+    </div></article>`;
+}
+
+function render(){
+  const out = [];
+  HZ.forEach(([h, name, zh]) => {
+    const list = GOALS.filter(g => g.horizon === h).sort(byDue);
+    let body;
+    if (!list.length) body = `<p class="empty">To be confirmed.</p>`;
+    else if (h === "q") {
+      const groups = {};
+      list.slice().sort((a, b) => byDue(b, a)).forEach(g => { const k = (g.due || "").slice(0, 7) || "undated"; (groups[k] = groups[k] || []).push(g); });
+      body = Object.keys(groups).map(k => {
+        const d = groups[k][0].due ? "Due " + G7Vision.formatDue(groups[k][0].due) : "Undated";
+        return `<div class="quarter">${esc(d)}</div><div class="grid">${groups[k].sort(byDue).map(g => card(g)).join("")}</div>`;
+      }).join("");
+    } else body = `<div class="grid">${list.map(g => card(g, h !== "3")).join("")}</div>`;
+    out.push(`<section class="hz"><div class="hz-head"><h2>${name}</h2><span class="zh">${zh}</span></div>${body}</section>`);
+  });
+  document.getElementById("out").innerHTML = out.join("");
+}
+
+function load(res, live){
+  const docs = (res && res.docs || []).filter(d => d.coll === "goals").map(d => [d.id, d.data]);
+  if (docs.length) {
+    GOALS = docs.map(([id, d]) => Object.assign({}, d, { id: (d && d.id) || id })).filter(g => g.title);
+    document.getElementById("status").textContent = live ? "Live from the Year Planner's Goals tab. Changes made there show here." : "";
+  } else {
+    GOALS = G7Vision.SEED.slice();
+    document.getElementById("status").textContent = "The shared Goals list is empty, so this shows the goals as set on 3 December 2026.";
+  }
+  render();
+}
+
+async function unlock(){
+  const err = document.getElementById("gateErr"); err.textContent = "";
+  const pw = document.getElementById("gatePw").value;
+  if (!pw) { err.textContent = "Enter the passcode."; return; }
+  const btn = document.getElementById("gateBtn"); btn.textContent = "Checking…"; btn.disabled = true;
+  try {
+    const res = await rpc("get_planner", { pass: pw });
+    PASS = pw;
+    try { if (document.getElementById("gateRemember").checked) { localStorage.setItem("g7_pass", pw); sessionStorage.removeItem("g7_vision_pass"); }
+          else sessionStorage.setItem("g7_vision_pass", pw); } catch (_) {}
+    load(res, true);
+    document.getElementById("gate").hidden = true; document.body.classList.remove("locked");
+    const refresh = async () => { if (document.hidden) return; try { load(await rpc("get_planner", { pass: PASS }), true); } catch (_) {} };
+    setInterval(refresh, 30000); window.addEventListener("focus", refresh);
+  } catch (e) {
+    err.textContent = /unauthorized/i.test(e.body || "") ? "Incorrect passcode. Please try again." : "Could not reach the goals. Check the connection.";
+    btn.textContent = "Open"; btn.disabled = false;
+  }
+}
+
+document.getElementById("gateBtn").addEventListener("click", unlock);
+document.getElementById("gatePw").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+document.getElementById("editBtn").addEventListener("click", () => { try { localStorage.setItem("kyp-tab", "goals"); } catch (_) {} });
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const docs = GOALS.map(g => [g.id, g]);
+  const txt = G7Vision.summaryText(docs);
+  try { await navigator.clipboard.writeText(txt); toast("Copied"); } catch (_) { toast("Couldn't copy on this device"); }
+});
+(function(){
+  let saved = null, rem = false;
+  try { rem = !!localStorage.getItem("g7_pass"); saved = localStorage.getItem("g7_pass") || sessionStorage.getItem("g7_vision_pass"); } catch (_) {}
+  document.getElementById("gateRemember").checked = rem || !saved;
+  document.getElementById("gate").hidden = false;
+  if (saved) { document.getElementById("gatePw").value = saved; unlock(); }
+  else document.getElementById("gatePw").focus();
+})();
 </script>
 </body>
 </html>
