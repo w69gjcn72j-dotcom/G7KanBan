@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>G7 Vision and Goals — St Paul's Kogarah</title>
+<meta name="description" content="Opens the master list of goals and milestones for St Paul's Anglican Church Kogarah.">
+<meta name="theme-color" content="#1A6B7A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="G7 Vision">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="vision.webmanifest">
+<link rel="icon" href="vision-icon.svg" type="image/svg+xml">
+<link rel="icon" href="vision-icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="vision-icon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="vision-icon-180.png">
+<style>
+  html,body{margin:0;height:100%;background:#1A6B7A;color:#fff;font-family:Calibri,"Segoe UI",system-ui,sans-serif}
+  body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+  img{width:96px;height:96px;border-radius:22px}
+  h1{font-family:"Calibri Light",Calibri,system-ui,sans-serif;font-weight:300;font-size:28px;margin:0}
+  p{margin:0;opacity:.85}
+  a{color:#fff}
+</style>
+</head>
+<body>
+  <img src="vision-icon-192.png" alt="">
+  <h1>G7 Vision and Goals</h1>
+  <p>Opening the Year Planner goals&hellip;</p>
+  <p><a href="planner.html">Tap here if it does not open</a></p>
+<script>
+/* A home-screen shortcut: opens the Year Planner on its Goals tab, the master list of milestones. */
+try { localStorage.setItem("kyp-tab", "goals"); } catch (_) {}
+location.replace("planner.html");
+</script>
+</body>
+</html>

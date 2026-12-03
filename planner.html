@@ -7,6 +7,7 @@
 <script src="https://glorify.kogarah.church/shared/kog-shell.js" data-app="planner" data-z="101"></script>
 <script src="g7-i18n.js"></script>
 <script src="zh/planner.js"></script>
+<script src="vision-core.js"></script>
 <meta name="theme-color" content="#1A6B7A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -384,6 +385,12 @@ img{max-width:100%}
     </span>
     <select id="gTeam" class="search" style="width:auto" aria-label="Team filter"></select>
   </div>
+  <div class="tools gshare">
+    <button class="btn needwrite" id="gSeed" type="button">Load current milestones</button>
+    <button class="btn" id="gExport" type="button">Download vision.json</button>
+    <button class="btn" id="gCopy" type="button">Copy as text for prayers and studies</button>
+    <span class="hint" id="gHint" style="font-size:13px;color:var(--muted,#666)">This tab is the master list: the Term Diary reads it, and the weekly studies, devotionals, slides and booklet are refreshed from it.</span>
+  </div>
   <div class="lanes" id="lanes"></div>
 </section>
 
@@ -445,7 +452,7 @@ const TEAMS = [["","No team"],["glorify","Glorify"],["grow","Grow"],["giftedness
 const TEAMNAME = Object.fromEntries(TEAMS);
 const TEAMICON = {glorify:"planner-assets/glorify.png",go:"planner-assets/go.png",gregarious:"planner-assets/gregarious.png",grow:"planner-assets/grow.png",giftedness:"planner-assets/giftedness.png",governance:"planner-assets/governance.png",glue:"planner-assets/glue.png"};
 const HORIZONS = [["q","Quarterly","90 days"],["y","Yearly","12 months"],["3","Three-year","3 years"],["10","Ten-year","10 years"]];
-const STATUSES = [["planned","Planned"],["progress","In progress"],["achieved","Achieved"],["missed","Not achieved"]];
+const STATUSES = [["planned","Planned"],["progress","In progress"],["attempted","Attempted"],["achieved","Achieved"],["missed","Not achieved"]];
 const DEFAULT_LEAD = {important:3, major:5};
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 const KNOWN_TERMS = {2027:[["2027-02-03","2027-04-09"],["2027-04-27","2027-07-02"],["2027-07-19","2027-09-24"],["2027-10-11","2027-12-20"]]};
@@ -655,6 +662,7 @@ function renderGoals(){
           <select id="g-${g.id}-status" data-goal="${g.id}" data-k="status" aria-label="Status">${STATUSES.map(([k,n])=>`<option value="${k}" ${g.status===k?"selected":""}>${n}</option>`).join("")}</select>
           <select id="g-${g.id}-team" data-goal="${g.id}" data-k="team" aria-label="Team">${TEAMS.map(([k,n])=>`<option value="${k}" ${g.team===k?"selected":""}>${n}</option>`).join("")}</select>
           <input type="date" id="g-${g.id}-due" data-goal="${g.id}" data-k="due" value="${esc(g.due)}" aria-label="Due date">
+          <input class="cell" id="g-${g.id}-progress" data-goal="${g.id}" data-k="progress" value="${esc(g.progress||"")}" placeholder="Progress e.g. 52 / 75" aria-label="Progress" style="max-width:9.5em">
           <button class="x needwrite" data-delgoal="${g.id}" aria-label="Delete goal">Delete</button>
         </div></div>`).join("")||'<div class="empty" style="font-size:14px">No goals here yet.</div>'}
       <button class="addev needwrite" data-addgoal="${h}" style="align-self:flex-start">+ ${name.toLowerCase()} goal</button></div>`;
@@ -929,6 +937,24 @@ document.getElementById("lockBtn").addEventListener("click", () => { try { local
 (function(){ let saved = null, rem = false; try { rem = !!localStorage.getItem("g7_pass"); saved = localStorage.getItem("g7_pass") || sessionStorage.getItem("g7_planner_pass"); } catch (_) {}
   document.getElementById("gateRemember").checked = rem;
   if (saved) { document.getElementById("gatePw").value = saved; gateUnlock(); } else document.getElementById("gatePw").focus(); })();
+
+/* ---------- goals: master list tools ---------- */
+function goalDocs(){ return [...store.docs.keys()].filter(k=>k.startsWith("goals/")).sort().map(k=>[k.slice(6),store.docs.get(k)]); }
+$("#gSeed").addEventListener("click",async()=>{
+  const miss=G7Vision.missingSeed(goalDocs());
+  if(!miss.length){ toast("The current milestones are already loaded."); return; }
+  let n=0; for(const g of miss){ if(await write("goals/"+g.id,Object.assign({},g),"set")) n++; }
+  toast(n+" milestone"+(n===1?"":"s")+" added");
+});
+$("#gExport").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(G7Vision.exportVision(goalDocs()),null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="vision.json"; document.body.appendChild(a); a.click(); a.remove();
+  toast("vision.json downloaded. Save it in TIM > G7 Strategies.");
+});
+$("#gCopy").addEventListener("click",async()=>{
+  const t=G7Vision.summaryText(goalDocs());
+  try{ await navigator.clipboard.writeText(t); toast("Copied."); }catch(_){ window.prompt("Copy this text:",t); }
+});
 
 /* ---------- boot ---------- */
 try{ const y=+localStorage.getItem("kyp-year"); if(y) S.year=y; const t=localStorage.getItem("kyp-tab"); if(t) S.tab=t; }catch(_){}

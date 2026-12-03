@@ -1,0 +1,16 @@
+{
+  "name": "G7 Vision and Goals — St Paul's Kogarah",
+  "short_name": "G7 Vision",
+  "description": "Milestones and goals for St Paul's Anglican Church Kogarah: the master list the other apps follow",
+  "id": "vision",
+  "start_url": "./vision.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1A6B7A",
+  "theme_color": "#1A6B7A",
+  "icons": [
+    {"src": "vision-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "vision-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "vision-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}
