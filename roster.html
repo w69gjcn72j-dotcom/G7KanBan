@@ -15,6 +15,7 @@
 <script src="https://glorify.kogarah.church/shared/kog-shell.js" data-app="roster" data-z="101"></script>
 <script src="g7-i18n.js"></script>
 <script src="zh/roster.js"></script>
+<script src="g7-focus.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Noto+Sans+SC:wght@400;600&family=EB+Garamond:wght@500;600&display=swap" rel="stylesheet">
 <style>
@@ -66,6 +67,7 @@ table.grid{border-collapse:separate;border-spacing:0;min-width:100%}
 .grid td .cv{min-height:18px;outline:none}
 .grid td:focus-within{outline:2px solid var(--teal);outline-offset:-2px;background:#F3FAFB}
 .grid td.ro{color:var(--faint);background:#FAFAF7}
+.grid tr.g7row td{white-space:normal;background:#F7FBFC;vertical-align:top}.grid tr.g7row .g7f{font-size:12px}
 .grid td.todo{color:var(--coral)}
 .grid td.clash{box-shadow:inset 0 0 0 2px var(--coral)}
 .grid td.locked::after{content:"🔒";position:absolute;right:3px;top:2px;font-size:10px;opacity:.75}
@@ -257,7 +259,7 @@ html[lang^="zh"] .zh-dup{display:none}
      roster/_sent     what the Administrator last received (for "What changed")
    No member names are written into this page; they come from the store.
    ===================================================================== */
-const PAGE_VERSION = "1.2 (31 Oct 2026)";
+const PAGE_VERSION = "1.3 (19 Dec 2026)";
 let SB = null, PASS = null, MODE = "none";             // MODE: shared | local
 const LOCAL_KEY = "kogroster.local.v1";
 const store = { docs: new Map(), loaded: false, stamp: null };
@@ -510,6 +512,12 @@ function render(){
   vd.forEach(d => { h += `<th class="${d.noRoles ? "none" : isComb(d) ? "comb" : ""}" data-day="${d.d}" title="Edit this date">${dayName(d.d)} ${dmy(d.d)}<small>${esc(d.cal || "")}</small></th>`; });
   h += "</tr></thead><tbody>";
   const clashes = Object.fromEntries(vd.map(d => [d.d, clashSet(d)]));
+  // G7 focus for each Sunday: column A of the Yearly Planner, kept in g7-focus.js (read only)
+  if (window.G7Focus && vd.some(d => G7Focus.forDate(d.d))) {
+    h += '<tr class="g7row"><th class="role">G7 focus</th>';
+    vd.forEach(d => { h += `<td class="ro g7cell">${G7Focus.dayHTML(d.d)}</td>`; });
+    h += "</tr>";
+  }
   ROWS.forEach(r => {
     h += `<tr class="${r.meta ? "meta" : ""}"><th class="role">${esc(rowLabel(r))}</th>`;
     vd.forEach(d => {

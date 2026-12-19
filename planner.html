@@ -7,6 +7,7 @@
 <script src="https://glorify.kogarah.church/shared/kog-shell.js" data-app="planner" data-z="101"></script>
 <script src="g7-i18n.js"></script>
 <script src="zh/planner.js"></script>
+<script src="g7-focus.js"></script>
 <script src="vision-core.js"></script>
 <meta name="theme-color" content="#1A6B7A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -98,6 +99,7 @@ table.pl{border-collapse:separate;border-spacing:0;width:100%;min-width:1420px}
 .pl tr.svc:nth-of-type(even) td{background:var(--surface-alt)}
 .pl tr.month td{background:var(--surface);padding:16px 10px 6px;border-bottom:2px solid var(--brand-coral)}
 .month-name{font-family:var(--heading);font-size:21px;color:var(--brand-teal)}
+.month-focus{display:inline-block;margin:4px 0 4px 14px;vertical-align:middle}
 .month-theme{margin-left:12px;font-size:14px}
 .month-theme input{border:none;background:transparent;color:var(--muted);font-style:italic;width:min(560px,60vw);padding:2px 4px;border-radius:3px}
 .month-theme input:hover,.month-theme input:focus{background:var(--surface-alt)}
@@ -602,7 +604,8 @@ function renderPlan(){
   for(const r of rows){
     const d=parse(r.date), m=d.getMonth();
     if(m!==lastM){ lastM=m; const key=String(m+1); const th=yThemes[key]??themes[key]??"";
-      html+=`<tr class="month"><td colspan="10"><span class="month-name">${MONTHS[m]}</span><span class="month-theme"><input id="theme-${y}-${key}" data-theme="${key}" value="${esc(th)}" placeholder="G7 emphasis for the month" aria-label="G7 emphasis for ${MONTHS[m]}"></span></td></tr>`; }
+      const g7=window.G7Focus?G7Focus.monthHTML(y,m):""; /* column A of the Yearly Planner, kept in g7-focus.js */
+      html+=`<tr class="month"><td colspan="10"><span class="month-name">${MONTHS[m]}</span>${g7?`<span class="month-focus" title="G7 focus, from the Yearly Planner">${g7}</span>`:""}<span class="month-theme"><input id="theme-${y}-${key}" data-theme="${key}" value="${esc(th)}" placeholder="${g7?"Add a note for the month":"G7 emphasis for the month"}" aria-label="G7 emphasis for ${MONTHS[m]}"></span></td></tr>`; }
     const cls=["svc"]; if(r.date<t) cls.push("past"); if(r.hl) cls.push("hl-"+r.hl);
     const evs=eventsOn(r.date);
     const f=(k,ph,c="",after="")=> r._eventOnly?"":`<input class="cell ${c}" id="f-${r.date}-${k}" data-svc="${r.date}" data-k="${k}"${k==="engine"?' list="engines"':""} value="${esc(r[k])}" placeholder="${ph}">${after}`;
